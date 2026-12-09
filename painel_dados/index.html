@@ -1,0 +1,479 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+.sx { display: flex; flex-direction: column; gap: var(--cds-gap-xl); font-family: var(--font-anthropic-sans); color: var(--color-fg); }
+.sx-head h1 { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0 0 var(--cds-gap-sm); }
+.sx-lede { margin: 0; max-width: 62em; line-height: 1.5; }
+.sx-lede b { font-weight: var(--cds-font-weight-medium); font-variant-numeric: tabular-nums; }
+.sx-bar { display: flex; gap: var(--cds-gap-sm); align-items: center; flex-wrap: wrap; margin-top: var(--cds-gap-md); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.sx-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: var(--cds-gap-md); }
+.sx-card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); min-width: 0; }
+.sx-tile .k { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.sx-tile .v { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); font-variant-numeric: tabular-nums; margin: var(--cds-gap-xs) 0; white-space: nowrap; }
+.sx-tile .d { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); font-variant-numeric: tabular-nums; }
+.sx-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--cds-gap-md); }
+.sx h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0 0 var(--cds-gap-xs); }
+.sx-note { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: 0 0 var(--cds-gap-sm); line-height: 1.45; }
+.sx-chart { position: relative; min-height: 220px; }
+.sx-chart svg { display: block; width: 100%; overflow: visible; }
+.sx-chart text { font-size: var(--cds-font-size-caption); fill: var(--cds-text-secondary); font-family: var(--font-anthropic-sans); font-variant-numeric: tabular-nums; }
+.sx-chart text.sx-strong { fill: var(--color-fg); }
+.sx-msg { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); padding: var(--cds-pad-md) 0; }
+.sx-tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: var(--cds-pad-xs) var(--cds-pad-sm); font-size: var(--cds-font-size-caption); white-space: nowrap; z-index: 2; color: var(--color-fg); font-variant-numeric: tabular-nums; }
+.sx-tip div + div { color: var(--cds-text-secondary); }
+.sx-tablewrap { overflow-x: auto; }
+.sx-table { width: 100%; border-collapse: collapse; font-size: var(--cds-font-size-body); font-variant-numeric: tabular-nums; }
+.sx-table th, .sx-table td { padding: var(--cds-pad-xs) var(--cds-pad-sm); border-bottom: 1px solid var(--color-border-line); text-align: right; white-space: nowrap; }
+.sx-table th.l, .sx-table td.l { text-align: left; white-space: normal; min-width: 10em; }
+.sx-table th { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); font-weight: var(--cds-font-weight-medium); vertical-align: bottom; }
+.sx-tools { display: flex; gap: var(--cds-gap-sm); flex-wrap: wrap; align-items: center; margin-bottom: var(--cds-gap-sm); }
+.sx-input { font: inherit; font-size: var(--cds-font-size-body); padding: var(--cds-pad-xs) var(--cds-pad-sm); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); background: var(--color-bg); color: var(--color-fg); min-width: 0; flex: 1 1 180px; max-width: 320px; }
+.sx-count { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: var(--cds-gap-xs) 0 0; }
+.sx details summary { cursor: pointer; color: var(--color-fg-muted); }
+.sx details ul { margin: var(--cds-gap-sm) 0 0; padding-left: 1.2em; line-height: 1.5; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+</style>
+
+<div class="sx" data-read lang="pt-BR">
+  <header class="sx-head" id="resumo">
+    <h1>Sisu 2021–2025</h1>
+    <p class="sx-lede">Em <b data-draw="ano">—</b>, o Sisu ofereceu <b class="dash-skeleton" data-draw="val" data-source="anos" data-field="vagas"></b> vagas em <b class="dash-skeleton" data-draw="val" data-source="anos" data-field="cursos"></b> cursos de <b class="dash-skeleton" data-draw="val" data-source="anos" data-field="instituicoes"></b> instituições públicas. A nota de corte média na ampla concorrência foi <b class="dash-skeleton" data-draw="val" data-source="anos" data-field="nota_ac_media"></b>.</p>
+    <div class="sx-bar">
+      <label for="sx-ano">Ano</label>
+      <select class="dash-select" id="sx-ano" aria-label="Ano">
+        <option value="2025">2025</option>
+        <option value="2024">2024</option>
+        <option value="2023">2023</option>
+        <option value="2022">2022</option>
+        <option value="2021">2021</option>
+      </select>
+      <span>Clique numa barra dos gráficos por ano para trocar o ano.</span>
+    </div>
+  </header>
+
+  <section class="sx-tiles" id="indicadores" aria-label="Indicadores do ano">
+    <div class="sx-card sx-tile" id="tile-vagas">
+      <div class="k">Vagas ofertadas</div>
+      <div class="v dash-skeleton" data-draw="val" data-source="anos" data-field="vagas"></div>
+      <div class="d" data-draw="delta" data-field="vagas">—</div>
+    </div>
+    <div class="sx-card sx-tile" id="tile-inscricoes">
+      <div class="k">Inscrições</div>
+      <div class="v dash-skeleton" data-draw="val" data-source="anos" data-field="inscricoes"></div>
+      <div class="d" data-draw="delta" data-field="inscricoes">—</div>
+    </div>
+    <div class="sx-card sx-tile" id="tile-concorrencia">
+      <div class="k">Inscrições por vaga</div>
+      <div class="v dash-skeleton" data-draw="val" data-source="anos" data-field="inscricoes_por_vaga"></div>
+      <div class="d" data-draw="delta" data-field="inscricoes_por_vaga">—</div>
+    </div>
+    <div class="sx-card sx-tile" id="tile-cursos">
+      <div class="k">Cursos ofertados (curso + turno)</div>
+      <div class="v dash-skeleton" data-draw="val" data-source="anos" data-field="cursos"></div>
+      <div class="d" data-draw="delta" data-field="cursos">—</div>
+    </div>
+    <div class="sx-card sx-tile" id="tile-instituicoes">
+      <div class="k">Instituições</div>
+      <div class="v dash-skeleton" data-draw="val" data-source="anos" data-field="instituicoes"></div>
+      <div class="d" data-draw="delta" data-field="instituicoes">—</div>
+    </div>
+    <div class="sx-card sx-tile" id="tile-nota">
+      <div class="k">Nota de corte média (ampla concorrência)</div>
+      <div class="v dash-skeleton" data-draw="val" data-source="anos" data-field="nota_ac_media"></div>
+      <div class="d" data-draw="delta" data-field="nota_ac_media">—</div>
+    </div>
+  </section>
+
+  <section class="sx-grid" id="evolucao">
+    <div class="sx-card" id="graf-vagas">
+      <h2>Vagas por ano</h2>
+      <p class="sx-note">Soma das vagas de todas as modalidades.</p>
+      <div class="sx-chart dash-skeleton" data-draw="anosbar" data-source="anos" data-field="vagas" data-label="Vagas ofertadas por ano, 2021 a 2025"></div>
+    </div>
+    <div class="sx-card" id="graf-inscricoes">
+      <h2>Inscrições por ano</h2>
+      <p class="sx-note">Em 2025 as inscrições saltam sem aumento de vagas, o que sugere mudança na forma de contagem. Compare com cautela.</p>
+      <div class="sx-chart dash-skeleton" data-draw="anosbar" data-source="anos" data-field="inscricoes" data-label="Inscrições por ano, 2021 a 2025"></div>
+    </div>
+    <div class="sx-card" id="graf-nota">
+      <h2>Nota de corte média na ampla concorrência</h2>
+      <p class="sx-note">Média simples das notas de corte das ofertas de ampla concorrência que tiveram nota. O eixo não começa em zero.</p>
+      <div class="sx-chart dash-skeleton" data-draw="notaline" data-source="anos" data-label="Nota de corte média na ampla concorrência por ano"></div>
+    </div>
+  </section>
+
+  <section class="sx-grid" id="distribuicao">
+    <div class="sx-card" id="graf-regioes">
+      <h2>Vagas por região em <span data-draw="ano">—</span></h2>
+      <p class="sx-note">Passe o cursor numa barra para ver inscrições, concorrência e nota de corte.</p>
+      <div class="sx-chart dash-skeleton" data-draw="hbar" data-source="regioes" data-field="vagas" data-cat="regiao" data-tip="inscricoes,inscricoes_por_vaga,nota_ac_media" data-label="Vagas por região no ano escolhido"></div>
+    </div>
+    <div class="sx-card" id="graf-modalidades">
+      <h2>Vagas por modalidade em <span data-draw="ano">—</span></h2>
+      <p class="sx-note">A modalidade bônus não tem vagas próprias: quem se inscreve nela disputa as vagas da ampla concorrência, por isso não aparece aqui.</p>
+      <div class="sx-chart dash-skeleton" data-draw="hbar" data-source="modalidades" data-field="vagas" data-cat="modalidade" data-tip="inscricoes,nota_media" data-label="Vagas por modalidade de concorrência no ano escolhido"></div>
+    </div>
+  </section>
+
+  <section class="sx-card" id="cursos">
+    <h2>Cursos em <span data-draw="ano">—</span></h2>
+    <p class="sx-note">Cursos agrupados pelo nome em todo o país. Nota de corte considera só a ampla concorrência.</p>
+    <div class="sx-tools">
+      <input class="sx-input" type="search" data-sx="busca" data-table="cursos" placeholder="Buscar curso" aria-label="Buscar curso">
+      <select class="dash-select" data-sx="ordem" data-table="cursos" aria-label="Ordenar cursos por">
+        <option value="nota_ac_media">Maior nota de corte média</option>
+        <option value="vagas">Mais vagas</option>
+        <option value="inscricoes_por_vaga">Mais inscrições por vaga</option>
+        <option value="ofertas">Mais ofertas</option>
+      </select>
+    </div>
+    <div class="sx-tablewrap">
+      <table class="sx-table" data-source="cursos" data-row-key="ano,curso">
+        <thead><tr>
+          <th class="l" data-field="curso">Curso</th>
+          <th data-field="ofertas">Ofertas</th>
+          <th data-field="vagas">Vagas</th>
+          <th data-field="inscricoes_por_vaga">Inscr. por vaga</th>
+          <th data-field="nota_ac_media">Nota de corte média</th>
+          <th data-field="nota_ac_maxima">Maior nota de corte</th>
+          <th class="l" data-field="ies_nota_maxima">Onde</th>
+        </tr></thead>
+        <tbody data-draw="tabela" data-table="cursos"></tbody>
+      </table>
+    </div>
+    <p class="sx-count" data-draw="contagem" data-table="cursos">—</p>
+  </section>
+
+  <section class="sx-card" id="instituicoes">
+    <h2>Instituições em <span data-draw="ano">—</span></h2>
+    <p class="sx-note">UF é onde a instituição tem campus com oferta no Sisu.</p>
+    <div class="sx-tools">
+      <input class="sx-input" type="search" data-sx="busca" data-table="instituicoes" placeholder="Buscar instituição ou UF" aria-label="Buscar instituição">
+      <select class="dash-select" data-sx="ordem" data-table="instituicoes" aria-label="Ordenar instituições por">
+        <option value="vagas">Mais vagas</option>
+        <option value="nota_ac_media">Maior nota de corte média</option>
+        <option value="inscricoes_por_vaga">Mais inscrições por vaga</option>
+      </select>
+    </div>
+    <div class="sx-tablewrap">
+      <table class="sx-table" data-source="instituicoes" data-row-key="ano,sigla">
+        <thead><tr>
+          <th class="l" data-field="sigla">Sigla</th>
+          <th class="l" data-field="instituicao">Instituição</th>
+          <th class="l" data-field="uf">UF</th>
+          <th data-field="vagas">Vagas</th>
+          <th data-field="inscricoes">Inscrições</th>
+          <th data-field="inscricoes_por_vaga">Inscr. por vaga</th>
+          <th data-field="nota_ac_media">Nota de corte média</th>
+        </tr></thead>
+        <tbody data-draw="tabela" data-table="instituicoes"></tbody>
+      </table>
+    </div>
+    <p class="sx-count" data-draw="contagem" data-table="instituicoes">—</p>
+  </section>
+
+  <details id="sobre">
+    <summary>Sobre os dados e definições</summary>
+    <ul>
+      <li>Fonte: planilhas de inscrições e notas de corte do Portal Sisu (MEC), 1ª edição de cada ano, consolidadas e padronizadas.</li>
+      <li>Nota de corte é a nota do último classificado na chamada regular. Ofertas sem nota (poucos inscritos) ficam de fora das médias.</li>
+      <li>Nota de corte média é a média simples entre ofertas, sem ponderar por vagas.</li>
+      <li>Oferta é um curso de uma instituição num turno. Um mesmo código de curso pode ter mais de um turno.</li>
+      <li>Inscrições por vaga soma as inscrições de todas as modalidades e divide pelas vagas. Cada candidato pode se inscrever em duas opções.</li>
+      <li>Linhas da modalidade bônus repetem as vagas da ampla concorrência e somam 0 vagas.</li>
+      <li>As inscrições de 2025 estão numa escala bem maior que nos anos anteriores, com vagas estáveis: provável mudança de contagem.</li>
+    </ul>
+  </details>
+</div>
+
+<script>
+window.SX = (() => {
+  const L = d3.formatLocale({ decimal: ',', thousands: '.', grouping: [3], currency: ['R$ ', ''] });
+  const int = L.format(',d');
+  const dec2 = L.format(',.2f');
+  const dec1 = L.format(',.1f');
+  const trim = (s) => s.replace(/,?0+$/, '');
+  const compact = (v) => v >= 1e6 ? trim(dec2(v / 1e6)) + ' mi' : v >= 1e4 ? int(Math.round(v / 1e3)) + ' mil' : int(v);
+  const DEC = new Set(['inscricoes_por_vaga', 'nota_ac_media', 'nota_media', 'nota_ac_maxima']);
+  const fmt = (field, v) => {
+    if (v === null || v === undefined || v === '' || Number.isNaN(+v)) return '—';
+    return DEC.has(field) ? dec2(+v) : int(+v);
+  };
+  const LABEL = {
+    vagas: 'Vagas', inscricoes: 'Inscrições', inscricoes_por_vaga: 'Inscrições por vaga',
+    nota_ac_media: 'Nota de corte média (AC)', nota_media: 'Nota de corte média'
+  };
+  const ano = () => String(dash.params().ano ?? '2025');
+  const norm = (s) => String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
+  const failed = (el, d) => {
+    if (d.status === 'loading') return true;
+    el.classList.remove('dash-skeleton');
+    if (d.status !== 'ok') {
+      const m = document.createElement('div');
+      m.className = 'sx-msg';
+      m.textContent = d.status === 'error' ? 'Não foi possível carregar estes dados.' : '—';
+      el.replaceChildren(m);
+      return true;
+    }
+    return false;
+  };
+  const tip = (el) => {
+    const t = document.createElement('div');
+    t.className = 'sx-tip';
+    t.hidden = true;
+    el.appendChild(t);
+    return {
+      show(ev, lines) {
+        t.replaceChildren(...lines.map((s) => { const d = document.createElement('div'); d.textContent = s; return d; }));
+        t.hidden = false;
+        const b = el.getBoundingClientRect();
+        const w = t.offsetWidth;
+        let x = ev.clientX - b.left + 12;
+        if (x + w > b.width) x = Math.max(0, ev.clientX - b.left - w - 12);
+        t.style.left = x + 'px';
+        t.style.top = (ev.clientY - b.top + 12) + 'px';
+      },
+      hide() { t.hidden = true; }
+    };
+  };
+  return { int, dec1, dec2, compact, fmt, LABEL, ano, norm, failed, tip };
+})();
+
+dash.calc('variacao', {
+  inputs: ['anos'],
+  title: 'Variação frente ao ano anterior',
+  description: 'Variação percentual de cada indicador em relação ao ano anterior; para a nota de corte, diferença em pontos.',
+  fn: (anos) => {
+    const r = [...anos].sort((a, b) => +a.ano - +b.ano);
+    return r.map((x, i) => {
+      const p = r[i - 1];
+      const pct = (k) => (p && +p[k]) ? Math.round((+x[k] / +p[k] - 1) * 1000) / 10 : null;
+      return {
+        ano: String(x.ano),
+        ano_anterior: p ? String(p.ano) : null,
+        vagas: pct('vagas'),
+        inscricoes: pct('inscricoes'),
+        inscricoes_por_vaga: pct('inscricoes_por_vaga'),
+        cursos: pct('cursos'),
+        instituicoes: pct('instituicoes'),
+        nota_ac_media: p ? Math.round((+x.nota_ac_media - +p.nota_ac_media) * 100) / 100 : null
+      };
+    });
+  }
+});
+</script>
+
+<script>
+// Seletor de ano e controles das tabelas: só escutam e ajustam valores.
+document.querySelectorAll('#sx-ano').forEach((sel) => {
+  sel.addEventListener('change', () => dash.setParams({ ano: sel.value }));
+});
+dash.onData(() => {
+  document.querySelectorAll('#sx-ano').forEach((sel) => {
+    if (document.activeElement !== sel) sel.value = SX.ano();
+  });
+});
+document.querySelectorAll('[data-sx="busca"], [data-sx="ordem"]').forEach((c) => {
+  const ev = c.tagName === 'SELECT' ? 'change' : 'input';
+  c.addEventListener(ev, () => { dash.draw('tabela'); dash.draw('contagem'); });
+});
+</script>
+
+<script>
+dash.draw('ano', (el) => { el.textContent = SX.ano(); });
+
+dash.draw('val', (el) => {
+  const d = dash.data('anos');
+  const f = el.dataset.field;
+  if (d.status !== 'ok') { if (d.status !== 'loading') { el.classList.remove('dash-skeleton'); el.textContent = '—'; } return; }
+  const a = SX.ano();
+  const row = d.data.find((r) => String(r.ano) === a);
+  el.dataset.where = 'ano=' + a;
+  el.classList.remove('dash-skeleton');
+  el.textContent = row ? SX.fmt(f, row[f]) : '—';
+});
+
+dash.draw('delta', (el) => {
+  const d = dash.data('variacao');
+  const f = el.dataset.field;
+  if (d.status !== 'ok' || !Array.isArray(d.data)) { el.textContent = '—'; return; }
+  const a = SX.ano();
+  const row = d.data.find((r) => r.ano === a);
+  if (!row || row[f] === null || row[f] === undefined) { el.textContent = 'Primeiro ano da série'; return; }
+  const v = row[f];
+  const s = document.createElement('span');
+  s.dataset.source = 'variacao';
+  s.dataset.field = f;
+  s.dataset.where = 'ano=' + a;
+  const sign = v > 0 ? '+' : v < 0 ? '−' : '';
+  s.textContent = f === 'nota_ac_media' ? sign + SX.dec2(Math.abs(v)) + ' pts' : sign + SX.dec1(Math.abs(v)) + '%';
+  el.replaceChildren(s, document.createTextNode(' vs. ' + row.ano_anterior));
+});
+
+dash.draw('anosbar', (el) => {
+  const d = dash.data('anos');
+  if (SX.failed(el, d)) return;
+  const f = el.dataset.field;
+  const a = SX.ano();
+  const data = d.data.map((r) => ({ ano: String(r.ano), v: +r[f] })).sort((x, y) => +x.ano - +y.ano);
+  const W = Math.max(240, el.clientWidth || 300);
+  const H = 220;
+  const m = { t: 22, r: 4, b: 24, l: 4 };
+  el.replaceChildren();
+  const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H)
+    .attr('role', 'img').attr('aria-label', el.dataset.label || '');
+  const x = d3.scaleBand().domain(data.map((r) => r.ano)).range([m.l, W - m.r]).padding(0.28);
+  const y = d3.scaleLinear().domain([0, d3.max(data, (r) => r.v) || 1]).range([H - m.b, m.t]);
+  svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(0)).attr('y2', y(0)).style('stroke', 'var(--cds-chart-axis)');
+  const t = SX.tip(el);
+  svg.append('g').selectAll('rect').data(data).join('rect')
+    .attr('x', (r) => x(r.ano)).attr('width', x.bandwidth())
+    .attr('y', (r) => y(r.v)).attr('height', (r) => Math.max(0, y(0) - y(r.v))).attr('rx', 2)
+    .style('fill', (r) => r.ano === a ? dash.colors[0] : 'var(--cds-chart-muted)')
+    .style('cursor', 'pointer')
+    .on('click', (ev, r) => dash.setParams({ ano: r.ano }))
+    .on('mousemove', (ev, r) => t.show(ev, [r.ano, (SX.LABEL[f] || f) + ': ' + SX.fmt(f, r.v)]))
+    .on('mouseleave', () => t.hide());
+  svg.append('g').selectAll('text').data(data).join('text')
+    .attr('x', (r) => x(r.ano) + x.bandwidth() / 2).attr('y', (r) => y(r.v) - 6).attr('text-anchor', 'middle')
+    .attr('class', (r) => r.ano === a ? 'sx-strong' : null)
+    .text((r) => SX.compact(r.v));
+  svg.append('g').selectAll('text').data(data).join('text')
+    .attr('x', (r) => x(r.ano) + x.bandwidth() / 2).attr('y', H - 6).attr('text-anchor', 'middle')
+    .attr('class', (r) => r.ano === a ? 'sx-strong' : null)
+    .text((r) => r.ano);
+});
+
+dash.draw('notaline', (el) => {
+  const d = dash.data('anos');
+  if (SX.failed(el, d)) return;
+  const a = SX.ano();
+  const data = d.data.map((r) => ({ ano: String(r.ano), v: +r.nota_ac_media })).filter((r) => r.v > 0).sort((x, y) => +x.ano - +y.ano);
+  const W = Math.max(240, el.clientWidth || 300);
+  const H = 220;
+  const m = { t: 26, r: 28, b: 24, l: 28 };
+  el.replaceChildren();
+  const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H)
+    .attr('role', 'img').attr('aria-label', el.dataset.label || '');
+  const x = d3.scalePoint().domain(data.map((r) => r.ano)).range([m.l, W - m.r]);
+  const ext = d3.extent(data, (r) => r.v);
+  const y = d3.scaleLinear().domain([ext[0] - 10, ext[1] + 10]).range([H - m.b, m.t]);
+  y.ticks(4).forEach((tk) => {
+    svg.append('line').attr('x1', m.l - 10).attr('x2', W - m.r + 10).attr('y1', y(tk)).attr('y2', y(tk)).style('stroke', 'var(--cds-chart-grid)');
+  });
+  svg.append('path').datum(data)
+    .attr('d', d3.line().x((r) => x(r.ano)).y((r) => y(r.v)))
+    .style('fill', 'none').style('stroke', dash.colors[0]).style('stroke-width', 2);
+  const t = SX.tip(el);
+  svg.append('g').selectAll('circle').data(data).join('circle')
+    .attr('cx', (r) => x(r.ano)).attr('cy', (r) => y(r.v)).attr('r', (r) => r.ano === a ? 6 : 4)
+    .style('fill', (r) => r.ano === a ? dash.colors[0] : 'var(--color-panel)')
+    .style('stroke', dash.colors[0]).style('stroke-width', 2).style('cursor', 'pointer')
+    .on('click', (ev, r) => dash.setParams({ ano: r.ano }))
+    .on('mousemove', (ev, r) => t.show(ev, [r.ano, 'Nota de corte média (AC): ' + SX.fmt('nota_ac_media', r.v)]))
+    .on('mouseleave', () => t.hide());
+  svg.append('g').selectAll('text').data(data).join('text')
+    .attr('x', (r) => x(r.ano)).attr('y', (r) => y(r.v) - 12).attr('text-anchor', 'middle')
+    .attr('class', (r) => r.ano === a ? 'sx-strong' : null)
+    .text((r) => SX.dec1(r.v));
+  svg.append('g').selectAll('text').data(data).join('text')
+    .attr('x', (r) => x(r.ano)).attr('y', H - 6).attr('text-anchor', 'middle')
+    .attr('class', (r) => r.ano === a ? 'sx-strong' : null)
+    .text((r) => r.ano);
+});
+
+dash.draw('hbar', (el) => {
+  const src = el.dataset.source;
+  const d = dash.data(src);
+  if (SX.failed(el, d)) return;
+  const f = el.dataset.field;
+  const cat = el.dataset.cat;
+  const tips = (el.dataset.tip || '').split(',').filter(Boolean);
+  const a = SX.ano();
+  const data = d.data.filter((r) => String(r.ano) === a && +r[f] > 0).map((r) => ({ c: r[cat], v: +r[f], r })).sort((x, y) => y.v - x.v);
+  el.replaceChildren();
+  if (!data.length) {
+    const m = document.createElement('div'); m.className = 'sx-msg'; m.textContent = 'Sem dados para este ano.'; el.appendChild(m); return;
+  }
+  const W = Math.max(240, el.clientWidth || 300);
+  const rowH = 42;
+  const H = data.length * rowH + 4;
+  const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H)
+    .attr('role', 'img').attr('aria-label', el.dataset.label || '');
+  const valW = 64;
+  const x = d3.scaleLinear().domain([0, d3.max(data, (r) => r.v)]).range([0, W - valW]);
+  const t = SX.tip(el);
+  const g = svg.selectAll('g').data(data).join('g').attr('transform', (r, i) => `translate(0,${i * rowH})`)
+    .on('mousemove', (ev, r) => t.show(ev, [r.c, (SX.LABEL[f] || f) + ': ' + SX.fmt(f, r.v), ...tips.map((k) => (SX.LABEL[k] || k) + ': ' + SX.fmt(k, r.r[k]))]))
+    .on('mouseleave', () => t.hide());
+  g.append('rect').attr('x', 0).attr('y', 0).attr('width', W).attr('height', rowH).style('fill', 'transparent');
+  g.append('text').attr('x', 0).attr('y', 14).attr('class', 'sx-strong').text((r) => r.c);
+  g.append('rect').attr('x', 0).attr('y', 20).attr('height', 14).attr('rx', 2)
+    .attr('width', (r) => Math.max(1, x(r.v))).style('fill', dash.colors[0]);
+  g.append('text').attr('x', (r) => x(r.v) + 6).attr('y', 31).text((r) => SX.int(r.v));
+});
+
+const SX_TABELAS = {
+  cursos: {
+    source: 'cursos', key: ['ano', 'curso'], busca: ['curso'],
+    cols: [['curso', 'l'], ['ofertas'], ['vagas'], ['inscricoes_por_vaga'], ['nota_ac_media'], ['nota_ac_maxima'], ['ies_nota_maxima', 'l']],
+    nome: 'cursos'
+  },
+  instituicoes: {
+    source: 'instituicoes', key: ['ano', 'sigla'], busca: ['sigla', 'instituicao', 'uf'],
+    cols: [['sigla', 'l'], ['instituicao', 'l'], ['uf', 'l'], ['vagas'], ['inscricoes'], ['inscricoes_por_vaga'], ['nota_ac_media']],
+    nome: 'instituições'
+  }
+};
+const SX_LIMITE = 30;
+window.SX.linhas = (nome) => {
+  const cfg = SX_TABELAS[nome];
+  const d = dash.data(cfg.source);
+  if (d.status !== 'ok') return { d, rows: [], total: 0 };
+  const a = SX.ano();
+  const busca = document.querySelector(`[data-sx="busca"][data-table="${nome}"]`);
+  const ordem = document.querySelector(`[data-sx="ordem"][data-table="${nome}"]`);
+  const q = SX.norm(busca ? busca.value : '');
+  const k = ordem ? ordem.value : 'vagas';
+  const rows = d.data
+    .filter((r) => String(r.ano) === a && (!q || cfg.busca.some((c) => SX.norm(r[c]).includes(q))))
+    .sort((x, y) => {
+      const vx = x[k] === '' || x[k] == null ? -Infinity : +x[k];
+      const vy = y[k] === '' || y[k] == null ? -Infinity : +y[k];
+      return vy - vx;
+    });
+  return { d, rows: rows.slice(0, SX_LIMITE), total: rows.length };
+};
+
+dash.draw('tabela', (tb) => {
+  const nome = tb.dataset.table;
+  const cfg = SX_TABELAS[nome];
+  if (!cfg) return;
+  const { d, rows } = SX.linhas(nome);
+  const msg = (s) => { const tr = document.createElement('tr'); const td = document.createElement('td'); td.colSpan = cfg.cols.length; td.className = 'l sx-msg'; td.textContent = s; tr.appendChild(td); tb.replaceChildren(tr); };
+  if (d.status === 'loading') { msg('Carregando…'); return; }
+  if (d.status !== 'ok') { msg(d.status === 'error' ? 'Não foi possível carregar estes dados.' : '—'); return; }
+  if (!rows.length) { msg('Nada encontrado para esta busca.'); return; }
+  tb.replaceChildren(...rows.map((r) => {
+    const tr = document.createElement('tr');
+    tr.dataset.key = cfg.key.map((c) => encodeURIComponent(String(r[c]))).join(',');
+    cfg.cols.forEach(([c, cls]) => {
+      const td = document.createElement('td');
+      if (cls) td.className = cls;
+      td.textContent = cls ? (r[c] || '—') : SX.fmt(c, r[c]);
+      tr.appendChild(td);
+    });
+    return tr;
+  }));
+});
+
+dash.draw('contagem', (el) => {
+  const nome = el.dataset.table;
+  const cfg = SX_TABELAS[nome];
+  if (!cfg) return;
+  const { d, rows, total } = SX.linhas(nome);
+  if (d.status !== 'ok') { el.textContent = '—'; return; }
+  el.textContent = total > rows.length
+    ? `Mostrando ${rows.length} de ${SX.int(total)} ${cfg.nome}. Use a busca para encontrar outros.`
+    : `${SX.int(total)} ${cfg.nome}.`;
+});
+</script>

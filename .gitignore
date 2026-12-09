@@ -1,0 +1,6 @@
+# CSV consolidado tem 103 MB (acima do limite do GitHub); vai compactado em .zip
+sisu_2021_2025_consolidado.csv
+# Cópia dos dados que já estão embutidos em site/index.html
+site_dados_json/
+# Configuração local do editor/servidor de teste
+.claude/
