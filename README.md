@@ -11,13 +11,15 @@ Projeto independente, sem vínculo com o MEC. Notas de corte passadas não garan
 | `portal-sisu-*.xlsx` | Planilhas originais do Portal Sisu (uma por ano), com dicionário de dados |
 | `sisu_2021_2025_consolidado.zip` | Base consolidada e padronizada (CSV de ~103 MB, 240.348 linhas). Extraia antes de usar |
 | `sisu_2021_2025_consolidado_LEIAME.md` | Dicionário da base consolidada, padronizações aplicadas e cuidados de análise |
-| `site/index.html` | Site "Onde sua nota teria passado no Sisu": simulador por nota, filtros, análises e panorama. Arquivo único, com os dados embutidos; abre direto no navegador |
+| `docs/index.html` | Site "Onde sua nota teria passado no Sisu": simulador por nota, filtros, análises e panorama. Arquivo único, com os dados embutidos; abre direto no navegador |
 | `painel_dados/` | Agregados por ano, região, modalidade, curso e instituição (TSV) |
 | `scripts/` | Scripts Perl que geram tudo a partir das planilhas |
 
 ## Usar o site
 
-Abra `site/index.html` no navegador. Não precisa de servidor nem de internet, só para as fontes tipográficas.
+Online: https://marcelobarrosmarques-eng.github.io/Sisu/ (GitHub Pages, servido da pasta `docs/`).
+
+Ou abra `docs/index.html` no navegador. Não precisa de servidor nem de internet, só para as fontes tipográficas.
 
 ## Refazer os dados
 
@@ -29,7 +31,7 @@ Os scripts usam só Perl (o do Git for Windows serve). As planilhas `.xlsx` são
    `perl scripts/consolidar.pl sisu_2021_2025_consolidado.csv 2021.tsv 2022.tsv 2023.tsv 2024.tsv 2025.tsv`
 3. Gere os agregados do painel:
    `perl scripts/agregar.pl sisu_2021_2025_consolidado.csv painel_dados`
-4. Gere os dados do site (`ofertas.json`) e embuta-os em `site/index.html`, no bloco `<script id="dados-ofertas">`; o resumo vai no bloco `dados-resumo`:
+4. Gere os dados do site (`ofertas.json`) e embuta-os em `docs/index.html`, no bloco `<script id="dados-ofertas">`; o resumo vai no bloco `dados-resumo`:
    `perl scripts/site_dados.pl sisu_2021_2025_consolidado.csv <pasta_saida>`
 
 `scripts/stats.pl` imprime estatísticas e checagens de qualidade por ano a partir dos TSV.
